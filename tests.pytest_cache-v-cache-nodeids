@@ -1,0 +1,5 @@
+[
+  "test_host.py::test_safe_name_empty_fallback",
+  "test_host.py::test_safe_name_limits_length",
+  "test_host.py::test_safe_name_removes_path"
+]
