@@ -1,0 +1,51 @@
+name: Build iOS prototypes (unsigned simulator apps)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Send project
+        working-directory: ios/Send
+        run: xcodegen generate
+
+      - name: Build Send for iOS Simulator
+        working-directory: ios/Send
+        run: xcodebuild -project XxKOCMOCxXSend.xcodeproj -scheme XxKOCMOCxXSend -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+
+      - name: Generate Control project
+        working-directory: ios/Control
+        run: xcodegen generate
+
+      - name: Build Control for iOS Simulator
+        working-directory: ios/Control
+        run: xcodebuild -project XxKOCMOCxXControl.xcodeproj -scheme XxKOCMOCxXControl -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
+
+      - name: Upload simulator builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: XxKOCMOCxX-iOS-simulator-builds
+          path: |
+            ios/Send/build/Build/Products/Debug-iphonesimulator/*.app
+            ios/Control/build/Build/Products/Debug-iphonesimulator/*.app
+          if-no-files-found: error
