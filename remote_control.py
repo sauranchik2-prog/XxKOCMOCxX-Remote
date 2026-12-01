@@ -69,8 +69,10 @@ function stop(){if(ws)ws.close();ws=null;allowed=false;img.removeAttribute('src'
 $('#stop').onclick=stop;$('#allow').onclick=()=>control(true);$('#disable').onclick=()=>control(false);
 $('#connect').onclick=()=>{stop();const p=$('#pin').value.trim();if(!/^\\d{6}$/.test(p)){status.textContent='Введите PIN из 6 цифр';return}
  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws-control?pin='+encodeURIComponent(p));
- ws.onopen=()=>status.textContent='Подключено • проверка экрана…';ws.onclose=()=>{allowed=false;status.textContent='Соединение закрыто'};
- ws.onerror=()=>status.textContent='Ошибка соединения';ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='frame')img.src='data:image/jpeg;base64,'+m.data;if(m.type==='state'){allowed=m.enabled;status.textContent=allowed?'Просмотр и управление включены':'Подключено • только просмотр';}}};
+ ws.onopen=()=>status.textContent='Подключено • проверка экрана…';
+ ws.onclose=()=>{allowed=false;img.removeAttribute('src');showOffline();status.textContent='Соединение закрыто • видео'};
+ ws.onerror=()=>{allowed=false;showOffline();status.textContent='Ошибка соединения • видео'};
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='frame'){img.src='data:image/jpeg;base64,'+m.data;showScreen()}if(m.type==='state'){allowed=m.enabled;status.textContent=allowed?'Просмотр и управление включены':'Подключено • только просмотр';}}};
 $('#full').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){}document.body.classList.toggle('full',!!document.fullscreenElement)};
 document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('full',!!document.fullscreenElement));
 function coords(e){const r=img.getBoundingClientRect();const iw=img.naturalWidth||r.width,ih=img.naturalHeight||r.height;const scale=Math.min(r.width/iw,r.height/ih),w=iw*scale,h=ih*scale;return{x:Math.max(0,Math.min(1,(e.clientX-(r.left+(r.width-w)/2))/w)),y:Math.max(0,Math.min(1,(e.clientY-(r.top+(r.height-h)/2))/h))}}
