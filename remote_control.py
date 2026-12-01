@@ -53,7 +53,10 @@ body.full .bar .brand{display:none}body.full .bar{padding:4px;justify-content:fl
 <div id="hint">Касание — перемещение и клик • удержание — перетаскивание • кнопки ЛКМ/ПКМ доступны снизу</div>
 <script>
 let ws=null,allowed=false,drag=false,lastTap=0;
-const $=s=>document.querySelector(s),img=$('#screen'),offline=$('#offline'),status=$('#status');\nfunction showOffline(){img.style.display='none';offline.classList.remove('hidden')}\nfunction showScreen(){offline.classList.add('hidden');img.style.display='block'}\nshowOffline();
+const $=s=>document.querySelector(s),img=$('#screen'),offline=$('#offline'),status=$('#status');
+function showOffline(){img.style.display='none';offline.classList.remove('hidden')}
+function showScreen(){offline.classList.add('hidden');img.style.display='block'}
+showOffline();
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
 async function control(enable){
  if(!ws||ws.readyState!==1){status.textContent='Сначала подключитесь';return}
