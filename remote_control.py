@@ -34,7 +34,7 @@ body{display:flex;flex-direction:column}.bar{display:flex;align-items:center;gap
 .brand{font-weight:750;margin-right:auto}.bar button,.panel button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;background:#293449;color:#fff}
 button.primary{background:#1db981;color:#06140f}button.danger{background:#b83248}
 #status{font-size:12px;color:#aab7ca;flex-basis:100%}#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000;position:relative;overflow:hidden}
-#screen{display:block;width:100%;height:100%;object-fit:contain;touch-action:none}
+#screen{display:none;width:100%;height:100%;object-fit:contain;touch-action:none}#offline{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#080b12;padding:12px;text-align:center}#offline iframe{width:100%;height:100%;max-height:100%;border:0;border-radius:12px;background:#000}#offline .note{color:#aab7ca;font-size:12px}#offline.hidden{display:none}
 #panel{display:flex;gap:8px;align-items:center;padding:8px;background:#111827;overflow-x:auto}
 #pin{width:110px;background:#080d17;color:white;border:1px solid #526078;border-radius:8px;padding:10px}
 #keys{display:flex;gap:6px;overflow-x:auto;padding:7px;background:#111827}#keys button{min-width:42px}
@@ -46,14 +46,17 @@ body.full .bar .brand{display:none}body.full .bar{padding:4px;justify-content:fl
 <button id="full">⛶ Полный экран</button><button id="connect" class="primary">Подключиться</button>
 <button id="allow">Разрешить управление</button><button id="disable" class="danger">Отключить ввод</button>
 <div id="status">Введите PIN и подключитесь</div></div>
-<div id="stage"><img id="screen" alt="Экран компьютера"></div>
+<div id="stage"><img id="screen" alt="Экран компьютера"><section id="offline"><strong>Ноутбук не подключён</strong><iframe src="https://drive.google.com/file/d/1PdIvPRf0oIqaX7m7Iwmya9NKY6QJvqFd/preview" allow="autoplay; encrypted-media" allowfullscreen title="Видео при отсутствии подключения"></iframe><div class="note">Видео показывается, пока нет соединения с ноутбуком</div></section></div>
 <div id="panel"><input id="pin" maxlength="6" inputmode="numeric" placeholder="PIN">
 <button id="left">ЛКМ</button><button id="right">ПКМ</button><button id="wheelup">Колесо ↑</button><button id="wheeldown">Колесо ↓</button><button id="stop">Разъединить</button></div>
 <div id="keys"><button data-key="Escape">Esc</button><button data-key="Tab">Tab</button><button data-key="Enter">Enter</button><button data-key="Backspace">⌫</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowLeft">←</button><button data-key="ArrowRight">→</button><button data-key=" ">Пробел</button></div>
 <div id="hint">Касание — перемещение и клик • удержание — перетаскивание • кнопки ЛКМ/ПКМ доступны снизу</div>
 <script>
 let ws=null,allowed=false,drag=false,lastTap=0;
-const $=s=>document.querySelector(s),img=$('#screen'),status=$('#status');
+const $=s=>document.querySelector(s),img=$('#screen'),offline=$('#offline'),status=$('#status');
+function showOffline(){img.style.display='none';offline.classList.remove('hidden')}
+function showScreen(){offline.classList.add('hidden');img.style.display='block'}
+showOffline();
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
 async function control(enable){
  if(!ws||ws.readyState!==1){status.textContent='Сначала подключитесь';return}
@@ -62,7 +65,7 @@ async function control(enable){
  const j=await r.json();if(!r.ok)throw Error(j.detail||'Ошибка');allowed=j.enabled;status.textContent=allowed?'Управление разрешено':'Только просмотр';}
  catch(e){status.textContent='Не удалось изменить режим: '+e.message}
 }
-function stop(){if(ws)ws.close();ws=null;allowed=false;img.removeAttribute('src');status.textContent='Отключено'}
+function stop(){if(ws)ws.close();ws=null;allowed=false;img.removeAttribute('src');showOffline();status.textContent='Ноутбук не подключён • видео'}
 $('#stop').onclick=stop;$('#allow').onclick=()=>control(true);$('#disable').onclick=()=>control(false);
 $('#connect').onclick=()=>{stop();const p=$('#pin').value.trim();if(!/^\\d{6}$/.test(p)){status.textContent='Введите PIN из 6 цифр';return}
  ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws-control?pin='+encodeURIComponent(p));

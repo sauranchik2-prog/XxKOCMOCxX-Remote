@@ -1,0 +1,17 @@
+name: XxKOCMOCxXSend
+options:
+  deploymentTarget:
+    iOS: "13.0"
+targets:
+  XxKOCMOCxXSend:
+    type: application
+    platform: iOS
+    sources:
+      - XxKOCMOCxXSendApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xxkocmocx.send
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
