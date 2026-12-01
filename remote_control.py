@@ -46,7 +46,7 @@ body.full .bar .brand{display:none}body.full .bar{padding:4px;justify-content:fl
 <button id="full">⛶ Полный экран</button><button id="connect" class="primary">Подключиться</button>
 <button id="allow">Разрешить управление</button><button id="disable" class="danger">Отключить ввод</button>
 <div id="status">Введите PIN и подключитесь</div></div>
-<div id="stage"><img id="screen" alt="Экран компьютера"><section id="offline"><strong>Ноутбук не подключён</strong><iframe src="https://drive.google.com/file/d/1PdIvPRf0oIqaX7m7Iwmya9NKY6QJvqFd/preview?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Видео при отсутствии подключения"></iframe><div class="note">Видео показывается, пока нет соединения с ноутбуком</div></section></div>
+<div id="stage"><img id="screen" alt="Экран компьютера"><section id="offline"><strong>Ноутбук не подключён</strong><iframe id="offlineVideo" src="https://drive.google.com/file/d/1PdIvPRf0oIqaX7m7Iwmya9NKY6QJvqFd/preview?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Видео при отсутствии подключения"></iframe><div class="note">Видео показывается, пока нет соединения с ноутбуком</div></section></div>
 <div id="panel"><input id="pin" maxlength="6" inputmode="numeric" placeholder="PIN">
 <button id="left">ЛКМ</button><button id="right">ПКМ</button><button id="wheelup">Колесо ↑</button><button id="wheeldown">Колесо ↓</button><button id="stop">Разъединить</button></div>
 <div id="keys"><button data-key="Escape">Esc</button><button data-key="Tab">Tab</button><button data-key="Enter">Enter</button><button data-key="Backspace">⌫</button><button data-key="ArrowUp">↑</button><button data-key="ArrowDown">↓</button><button data-key="ArrowLeft">←</button><button data-key="ArrowRight">→</button><button data-key=" ">Пробел</button></div>
@@ -54,8 +54,10 @@ body.full .bar .brand{display:none}body.full .bar{padding:4px;justify-content:fl
 <script>
 let ws=null,allowed=false,drag=false,lastTap=0;
 const $=s=>document.querySelector(s),img=$('#screen'),offline=$('#offline'),status=$('#status');
-function showOffline(){img.style.display='none';offline.classList.remove('hidden')}
-function showScreen(){offline.classList.add('hidden');img.style.display='block'}
+const offlineVideo=$('#offlineVideo');
+const offlineVideoUrl='https://drive.google.com/file/d/1PdIvPRf0oIqaX7m7Iwmya9NKY6QJvqFd/preview?autoplay=1';
+function showOffline(){img.style.display='none';if(offline.classList.contains('hidden'))offlineVideo.src=offlineVideoUrl;offline.classList.remove('hidden')}
+function showScreen(){if(!offline.classList.contains('hidden'))offlineVideo.src='about:blank';offline.classList.add('hidden');img.style.display='block'}
 showOffline();
 const send=o=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))};
 async function control(enable){
