@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "ios/**"\n      - "host.py"
+      - "ios/**"
+      - "host.py"
       - ".github/workflows/ios-build.yml"
 
 permissions:
