@@ -27,7 +27,7 @@ KEYS = {
 
 PAGE = """<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b12"><title>XxKOCMOCxX Remote</title>
+<meta name="theme-color" content="#080b12"><title>XxKOCMOCxX Remote Beta</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b12;color:#f4f6fb;font:15px system-ui}
 body{display:flex;flex-direction:column}.bar{display:flex;align-items:center;gap:8px;padding:9px;background:#111827;flex-wrap:wrap}
@@ -42,7 +42,7 @@ button.primary{background:#1db981;color:#06140f}button.danger{background:#b83248
 body.full .bar .brand{display:none}body.full .bar{padding:4px;justify-content:flex-end}body.full #keys,body.full #hint{display:none}
 @media(orientation:landscape){.bar{padding:5px}#panel{padding:5px}}
 </style></head><body>
-<div class="bar"><span class="brand">XxKOCMOCxX • Remote</span>
+<div class="bar"><span class="brand">XxKOCMOCxX • Remote Beta</span>
 <button id="full">⛶ Полный экран</button><button id="connect" class="primary">Подключиться</button>
 <button id="allow">Разрешить управление</button><button id="disable" class="danger">Отключить ввод</button>
 <div id="status">Введите PIN и подключитесь</div></div>
