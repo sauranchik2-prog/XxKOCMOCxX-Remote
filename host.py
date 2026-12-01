@@ -53,7 +53,7 @@ body{font:16px system-ui;max-width:620px;margin:40px auto;padding:0 18px;backgro
 main{background:#1d293b;padding:24px;border-radius:18px}input,button{font:inherit;padding:12px;margin:8px 0;width:100%;box-sizing:border-box}
 button{background:#65d6a6;border:0;border-radius:10px;font-weight:700}small{color:#b8c4d8}
 </style><main><h1>XxKOCMOCxX Remote</h1>
-<p>Передача файлов по вашей локальной Wi-Fi сети.</p>
+<p>Передача файлов по вашей локальной Wi-Fi сети.</p><p><a href="/remote" style="color:#65d6a6;font-weight:700">Открыть просмотр экрана и управление Windows →</a></p>
 <form id="f"><label>Временный PIN</label><input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
 <label>Файлы</label><input name="files" type="file" multiple required>
 <button>Отправить на Windows</button></form><p id="status" role="status"></p>
