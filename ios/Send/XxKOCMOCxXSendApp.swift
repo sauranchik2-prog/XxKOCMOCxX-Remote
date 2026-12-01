@@ -27,7 +27,7 @@ struct HostView: View {
                     guard let base = URL(string: raw), ["http", "https"].contains(base.scheme?.lowercased() ?? "") else { return }
                     openedURL = base.appendingPathComponent(path == "/" ? "" : path)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(DefaultButtonStyle())
                 if let url = openedURL {
                     WebHost(url: url).frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
