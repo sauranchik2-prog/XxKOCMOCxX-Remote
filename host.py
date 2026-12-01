@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Annotated
 
 import uvicorn
+from remote_control import router as remote_router, CONTROL_ENABLED
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 
@@ -17,6 +18,8 @@ MAX_FILE_BYTES = 100 * 1024 * 1024
 RECEIVED_DIR = Path.home() / "XxKOCMOCxX-Received"
 PIN = "".join(secrets.choice(string.digits) for _ in range(6))
 app = FastAPI(title=APP_NAME, docs_url=None, redoc_url=None)
+app.state.remote_pin = PIN
+app.include_router(remote_router)
 
 
 def lan_ipv4() -> str:
