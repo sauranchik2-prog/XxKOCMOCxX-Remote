@@ -1,74 +1,116 @@
 # XxKOCMOCxX Remote Beta
 
-**БЕТА-ВЕРСИЯ**
+**Бета-версия · Windows host · мобильная веб-панель Send / Control**
 
-XxKOCMOCxX Remote Beta is a consent-based remote access and file-transfer prototype for a Windows PC and an Android phone over a trusted local Wi-Fi network.
+XxKOCMOCxX Remote — проект для передачи файлов на собственный Windows-ПК, просмотра его экрана и удалённого управления с телефона. Используйте только на своих устройствах или с явного разрешения владельца.
 
-## Project status and testing
+## Возможности
 
-**The current beta has been practically tested by the developer on a Windows PC and an Android phone.** The following functions were confirmed working in that test setup:
+- Временный шестизначный PIN генерируется при каждом запуске и показывается в консоли Windows.
+- **Send:** отправка файлов с телефона на Windows-ПК.
+- **Control:** просмотр экрана Windows и ввод с мыши/клавиатуры.
+- Управление вводом можно включить и выключить на странице Control.
+- Файлы сохраняются в папку `XxKOCMOCxX-Received` в домашней папке пользователя Windows.
+- Максимальный размер одного файла — 100 МБ.
+- Мобильная панель доступна по адресу `/app`.
 
-- Connecting the Android phone to the Windows host over the local network.
-- Viewing the Windows screen from the phone.
-- Sending mouse and keyboard input when remote control is explicitly enabled.
-- Enabling and disabling remote input from the phone.
-- Uploading files from Android to the Windows computer.
+## Что понадобится
 
-These results apply to the tested setup only. Compatibility and stability on other devices, operating-system versions, and network configurations have not been independently verified.
+- ПК с Windows 10/11.
+- Python 3.11 или новее.
+- Телефон Android или iPhone с современным браузером.
+- Для удалённого подключения вне одной Wi-Fi сети — Tailscale на ПК и телефоне.
 
-## Features
+## Установка на Windows
 
-- Temporary six-digit pairing PIN displayed in the Windows console.
-- File transfer page: `http://HOST-IP:8765`.
-- Remote screen and controls: `http://HOST-IP:8765/remote`.
-- Remote mouse and keyboard input with a separate enable/disable control.
-- Multiple file uploads to the Windows `XxKOCMOCxX-Received` folder.
-- Upload limit: 100 MB per file.
+1. Установите Python 3.11+ с [python.org](https://www.python.org/downloads/). Во время установки Windows включите **Add Python to PATH**.
+2. Скачайте проект: нажмите **Code → Download ZIP** на [странице репозитория](https://github.com/sauranchik2-prog/XxKOCMOCxX-Remote), распакуйте архив. Либо клонируйте репозиторий командой:
 
-## Requirements
+   ```powershell
+   git clone https://github.com/sauranchik2-prog/XxKOCMOCxX-Remote.git
+   cd XxKOCMOCxX-Remote
+   ```
 
-- Windows PC
-- Android phone
-- Python 3.11+
-- Both devices on the same trusted private Wi-Fi network
+3. Откройте PowerShell в папке проекта и выполните:
 
-## Run from source
+   ```powershell
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-Open PowerShell in the project folder:
+   Если PowerShell запрещает запуск скрипта активации, можно выполнить команды из обычной CMD:
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python host.py
-```
+   ```bat
+   .venv\Scripts\activate.bat
+   py -m pip install -r requirements.txt
+   ```
 
-The console displays the host's local network address and temporary PIN.
+4. Запустите сервер:
 
-On Android, open the file-transfer URL or add `/remote` to view and control the Windows screen. Enter the temporary PIN. Remote input remains disabled until you explicitly enable it from the remote page.
+   ```powershell
+   python host.py
+   ```
 
-Stop the server with `Ctrl+C`.
+5. Не закрывайте окно консоли, пока используете приложение. В нём появятся локальный адрес, временный PIN и путь сохранения файлов. Остановить сервер можно сочетанием **Ctrl+C**.
 
-## Build the Windows executable
+## Подключение телефона в той же Wi-Fi сети
 
-Run the included PowerShell build script:
+1. Подключите ПК и телефон к одной доверенной частной Wi-Fi сети.
+2. Запустите `host.py` на ПК.
+3. На телефоне откройте адрес, напечатанный в консоли Windows, добавив порт `:8765`, например `http://192.168.1.25:8765/app`. Используйте именно IP-адрес, который показал ваш компьютер.
+4. Для отправки файлов откройте вкладку **Send**, введите шестизначный PIN из консоли, выберите файлы и нажмите отправить.
+5. Для просмотра экрана откройте **Control**, затем **Открыть Control**. Введите PIN на странице удалённого управления. Включайте удалённый ввод только с разрешения владельца ПК.
+
+Если Windows Firewall спросит разрешение, разрешайте доступ только для частных сетей, которым доверяете.
+
+## Подключение из другой сети через Tailscale
+
+Чтобы подключаться не только из одной Wi-Fi сети, используйте приватную VPN-сеть Tailscale:
+
+1. Установите [Tailscale](https://tailscale.com/download) на Windows-ПК и телефон.
+2. Войдите на обоих устройствах в один и тот же аккаунт Tailscale (или добавьте их в одну tailnet).
+3. Убедитесь, что оба устройства отображаются как подключённые в Tailscale.
+4. На Windows найдите Tailscale IPv4-адрес компьютера (обычно начинается с `100.`) в приложении Tailscale.
+5. На телефоне откройте `http://TAILSCALE-IP:8765/app`, заменив `TAILSCALE-IP` на адрес ПК. Например: `http://100.x.y.z:8765/app`.
+6. Используйте временный PIN, показанный в консоли Windows.
+
+Tailscale обеспечивает приватный сетевой туннель между вашими устройствами. Сам сервер проекта использует HTTP, а не HTTPS. Service worker PWA регистрируется только при HTTPS; поэтому установка PWA и офлайн-кэширование через Tailscale-адрес по HTTP могут быть недоступны. При необходимости просто откройте веб-панель в браузере телефона.
+
+## Использование
+
+- **Отправка файлов:** откройте `/app` или корневую страницу `/`, введите текущий PIN и выберите файлы.
+- **Просмотр и управление:** откройте `/remote` или вкладку Control в `/app`.
+- Полученные файлы находятся в `XxKOCMOCxX-Received` в домашней папке Windows-пользователя.
+- PIN меняется при каждом новом запуске сервера.
+
+## Сборка Windows EXE
+
+В PowerShell из папки проекта:
 
 ```powershell
 .\build_windows.ps1
 ```
 
-The executable is created in the `dist` folder.
+Собранный файл появится в папке `dist`.
 
-## Android app
+## Android-приложение
 
-The Android Studio project is in `app/`. Open the repository in Android Studio, allow Gradle sync, then select **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+Исходники Android-проекта находятся в `app/`. Откройте репозиторий в Android Studio, дождитесь Gradle Sync и выберите **Build → Build Bundle(s) / APK(s) → Build APK(s)**. APK — это WebView-клиент для сервера на Windows, а не отдельная реализация протокола удалённого рабочего стола.
 
-The APK is a lightweight WebView client for the Windows host. It is not a standalone native remote-desktop protocol implementation.
+На iPhone можно открыть веб-панель в Safari. Для полноценной установки PWA с service worker требуется HTTPS; нативное iOS-приложение в этом репозитории не заявлено.
 
-## Security and limitations
+## Безопасность и ограничения
 
-- Use only on devices you own or are explicitly authorized to administer.
-- Keep both devices on a trusted private Wi-Fi network.
-- Do not expose port 8765 directly to the public internet.
-- The temporary PIN is an access check, not a substitute for encrypted transport or hardened authentication.
-- This is a beta prototype, not a security-audited remote-access product.
+- Используйте программу только на своих устройствах или с явного согласия владельца.
+- Не открывайте порт **8765** напрямую в интернет и не настраивайте проброс порта на роутере.
+- Для доступа извне используйте приватную VPN-сеть, например Tailscale.
+- Не передавайте PIN посторонним.
+- PIN — простая проверка доступа, а не замена защищённой аутентификации.
+- В текущей бета-версии разрешение удалённого ввода является общим переключателем процесса, а не отдельным подтверждением владельца для каждой сессии. Делитесь доступом только с доверенными людьми.
+- Проект не проходил независимый аудит безопасности. Совместимость с разными устройствами и сетями не гарантируется.
+
+## Статус тестирования
+
+Разработчик проверял базовый сценарий на Windows-ПК и Android-телефоне: подключение в локальной сети, просмотр экрана, удалённый ввод при включённом разрешении и отправку файлов. Это не является гарантией работы на всех устройствах и конфигурациях.
