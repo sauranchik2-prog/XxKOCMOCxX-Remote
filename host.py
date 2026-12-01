@@ -11,7 +11,7 @@ from typing import Annotated
 import uvicorn
 from remote_control import router as remote_router, CONTROL_ENABLED
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 
 APP_NAME = "XxKOCMOCxX Remote Beta"
 PORT = 8765
