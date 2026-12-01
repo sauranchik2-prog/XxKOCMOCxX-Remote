@@ -13,7 +13,7 @@ from remote_control import router as remote_router, CONTROL_ENABLED
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 
-APP_NAME = "XxKOCMOCxX Remote"
+APP_NAME = "XxKOCMOCxX Remote Beta"
 PORT = 8765
 MAX_FILE_BYTES = 100 * 1024 * 1024
 RECEIVED_DIR = Path.home() / "XxKOCMOCxX-Received"
@@ -47,12 +47,12 @@ def safe_name(name: str | None) -> str:
 async def index() -> str:
     return """<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XxKOCMOCxX Remote</title>
+<title>XxKOCMOCxX Remote Beta</title>
 <style>
 body{font:16px system-ui;max-width:620px;margin:40px auto;padding:0 18px;background:#101827;color:#eef2ff}
 main{background:#1d293b;padding:24px;border-radius:18px}input,button{font:inherit;padding:12px;margin:8px 0;width:100%;box-sizing:border-box}
 button{background:#65d6a6;border:0;border-radius:10px;font-weight:700}small{color:#b8c4d8}
-</style><main><h1>XxKOCMOCxX Remote</h1>
+</style><main><h1>XxKOCMOCxX Remote Beta</h1>
 <p>Передача файлов по вашей локальной Wi-Fi сети.</p><p><a href="/remote" style="color:#65d6a6;font-weight:700">Открыть просмотр экрана и управление Windows →</a></p>
 <form id="f"><label>Временный PIN</label><input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
 <label>Файлы</label><input name="files" type="file" multiple required>
